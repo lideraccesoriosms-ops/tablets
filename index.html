@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tablet le regalamos?</title>
+<style>
+:root{--bg:#fff8ee;--card:#fff;--ink:#1f2540;--soft:#565d7a;--line:#e8e0d0;--go:#1f7a4d;--blue:#2b59c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+h1{font-size:2.1rem;line-height:1.2;margin:.3em 0;text-align:center}
+h2{font-size:1.6rem;margin:.6em 0 .3em;text-align:center}
+h3{margin:.2em 0;font-size:1.25rem}
+p.sub{text-align:center;color:var(--soft);margin:.2em auto 1em;max-width:720px}
+button,.btn{font:inherit;font-weight:700;border-radius:16px;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:14px 24px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.primary{background:var(--go);border-color:var(--go);color:#fff;font-size:1.3rem}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:22px;padding:16px;border-top:12px solid var(--c);box-shadow:0 3px 14px #0000001a}
+.pic{height:210px;display:flex;align-items:center;justify-content:center;background:#fff}
+.pic img,.pic svg{max-width:100%;max-height:100%}
+.price{font-size:1.7rem;font-weight:800;color:var(--c)}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:30px;padding:2px 14px;font-size:.9rem;font-weight:700}
+.bar{display:flex;align-items:center;gap:8px;font-size:.95rem;margin:5px 0}
+.bar span:first-child{width:128px}
+.stars{color:#e69a00;letter-spacing:2px;font-size:1.15rem}
+.stars i{color:#ddd;font-style:normal}
+ul{padding:0;list-style:none;margin:8px 0}
+li{padding-left:32px;position:relative;margin:6px 0;font-size:.98rem}
+li:before{position:absolute;left:0}
+.pro li:before{content:"✅"}.con li:before{content:"⚠️"}
+.q{background:#fff;border-radius:20px;padding:14px 18px;margin:12px 0;box-shadow:0 2px 8px #00000012}
+.q small{display:block;color:var(--soft);font-size:.95rem}
+.faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.faces button{border-color:var(--line);padding:8px;font-size:1rem}
+.faces button b{display:block;font-size:2.1rem;line-height:1.2}
+.faces button[aria-pressed=true]{background:#dff3e6;border-color:var(--go);box-shadow:0 0 0 3px var(--go)}
+.pick{cursor:pointer;width:100%;border:4px solid var(--line);font-weight:400}
+.pick[aria-pressed=true]{border-color:var(--go);background:#e9f8ee}
+input,textarea{font:inherit;width:100%;padding:14px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink)}
+.progress{height:14px;background:var(--line);border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--go)}
+.err{color:#b3261e;font-weight:700;text-align:center;min-height:1.5em}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+td,th{border:1px solid var(--line);padding:8px;text-align:center}
+.wrap{overflow-x:auto}
+footer{font-size:.85rem;color:var(--soft);text-align:center;margin-top:30px}
+.res{display:flex;align-items:center;gap:10px;margin:10px 0}
+.res span{width:190px;font-weight:700}
+.res .track{flex:1;background:var(--line);border-radius:12px;height:30px;overflow:hidden}
+.res .track div{height:100%;background:var(--c)}
+@media(max-width:600px){body{font-size:17px}.res span{width:110px;font-size:.85rem}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const T=[
+{id:"sam",n:"Samsung Galaxy Tab A11+",short:"Samsung",c:"#2b59c3",price:809930,tag:"🎮 La más rápida",
+ img:"https://cdn.dam.alkosto.com/products/8806097886808/8806097886808-001.webp",
+ img2:"https://media.falabella.com/falabellaCO/73477776_1/w=1200,h=1200,fit=pad",
+ store:"Alkosto",url:"https://www.alkosto.com/tablet-samsung-11-pulgadas-tab-a11-256gb-wifi-gris/p/8806097886808",
+ ship:"🚚 Envío gratis · tienda oficial Alkosto",note:"Con tarjeta Alkosto aparece en $759.930.",
+ s:[4,5,4,5,5,4],spec:["11 pulgadas","256 GB (mucho espacio)","8 GB de memoria","Hasta 15 horas de video","477 gramos"],
+ pro:["Es la más económica de las cuatro","La mejor para juegos","Mucho espacio y se puede ampliar","Marca muy conocida"],
+ con:["La pantalla es buena, pero la menos nítida","No trae teclado, lápiz ni funda"]},
+{id:"red",n:"Xiaomi Redmi Pad 2",short:"Redmi",c:"#d9480f",price:919900,tag:"🔋 Batería más grande",
+ img:"https://media.falabella.com/falabellaCO/152116409_01/w=1200,h=1200,fit=pad",
+ store:"Falabella",url:"https://www.falabella.com.co/falabella-co/product/152116408/tablet-redmi-pad-2-de-256gb-8gb-gris/152116409",
+ ship:"🚚 Envío gratis · ⚠️ la vende Haru Group dentro de Falabella",note:"Precio visto el 19 de noviembre: revisarlo antes de comprar.",
+ s:[4,4,3,4,5,5],spec:["11 pulgadas muy nítidas","256 GB (mucho espacio)","8 GB de memoria","Batería de 9.000 (la más grande)","510 gramos"],
+ pro:["La batería más grande","Pantalla muy nítida","Mucho espacio","Buen sonido (4 parlantes)"],
+ con:["La vende un tercero, no Falabella","Es la más pesada","Carga lenta","No trae teclado, lápiz ni funda"]},
+{id:"len",n:"Lenovo Idea Tab",short:"Lenovo",c:"#7b3fb5",price:949070,tag:"✏️ La mejor para estudiar",
+ img:"https://cdn.dam.alkosto.com/products/198157015135/198157015135-001.webp",
+ store:"Alkosto",url:"https://www.alkosto.com/tablet-lenovo-11-pulgadas-idea-tab-8gb-128gb-wifi-gris/p/198157015135",
+ ship:"🚚 Envío gratis · tienda oficial Alkosto",note:"El precio cambia según la forma de pago (entre $889.070 y $949.070).",
+ s:[5,3,5,3,4,3],spec:["11 pulgadas muy nítidas","128 GB (se puede ampliar)","8 GB de memoria","Unas 10 horas de batería","480 gramos"],
+ pro:["Trae teclado con funda y lápiz","Incluye 1 año de protección contra daños accidentales","Pantalla nítida, poco reflejo"],
+ con:["Para juegos muy pesados se queda corta","Menos espacio","Sonido con pocos bajos"]},
+{id:"hon",n:"Honor Pad X9a",short:"Honor",c:"#0b7a75",price:999050,tag:"📺 La pantalla más grande",
+ img:"https://cdn.dam.ktronix.com/products/6936520865734/6936520865734-001.webp",
+ img2:"https://media.falabella.com/falabellaCO/73334146_1/w=1200,h=1200,fit=pad",
+ store:"Ktronix",url:"https://www.ktronix.com/tablet-honor-115-pulgadas-pad-x9a-128gb-wifi-gris/p/6936520865734",
+ ship:"🚚 Envío gratis · tienda oficial Ktronix",note:"Con tarjeta Alkosto $949.050 (del 12 al 18 de diciembre).",
+ s:[5,3,4,3,3,4],spec:["11,5 pulgadas (la más grande)","128 GB (no se puede ampliar)","8 GB de memoria","Batería de 8.300","475 gramos"],
+ pro:["Pantalla grande y muy suave","Trae teclado","Delgada y liviana"],
+ con:["Casi todo el millón","No se le puede poner más espacio","Menos potente para juegos"]}
+];
+const SL=["Diseño y pantalla","Para jugar","Para estudiar","Velocidad","Espacio","Batería"];
+const Q=[["🎨","Diseño y pantalla","¿Le parece bonita, cómoda y se ve clara?"],
+["🎮","Para jugar","¿Le servirá para divertirse?"],
+["📚","Para estudiar","¿Le ayudará con las tareas?"],
+["⚡","Velocidad","¿Responderá rápido, sin trabarse?"],
+["🗂️","Espacio","¿Caben suficientes juegos, fotos y tareas?"],
+["🔋","Batería","¿Aguantará mucho sin cargar?"],
+["💰","Precio","¿Vale lo que cuesta?"]];
+const money=v=>"$"+v.toLocaleString("es-CO");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let votes=store.get("tab-votes",[]),me=blank(),step=0,shown=false;
+function blank(){return{name:"",r:T.map(()=>Q.map(()=>0)),fav:-1}}
+const VER=2;
+const app=document.getElementById("app");
+function draw(t){return `<svg viewBox="0 0 240 180" role="img" aria-label="Dibujo de tablet ${t.short}"><rect x="20" y="10" width="200" height="160" rx="16" fill="#222"/><rect x="31" y="21" width="178" height="138" rx="5" fill="${t.c}"/><text x="120" y="98" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">${t.short}</text></svg>`}
+function pic(i){const t=T[i];return `<div class="pic"><img src="${t.img}" alt="Foto ${t.n}" referrerpolicy="no-referrer" data-i="${i}" onerror="bad(this)"></div>`}
+function bad(el){const t=T[el.dataset.i];if(t.img2&&el.src!==t.img2){el.src=t.img2}else el.parentNode.innerHTML=draw(t)}
+const stars=n=>`<span class="stars" aria-label="${n} de 5">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span>`;
+function card(i,extra){const t=T[i];return `<article class="card" style="--c:${t.c}">
+<span class="tag">${t.tag}</span>${pic(i)}<h3>${t.n}</h3><div class="price">${money(t.price)}</div>
+${SL.map((l,k)=>`<div class="bar"><span>${l}</span>${stars(t.s[k])}</div>`).join("")}${extra||""}</article>`}
+function details(i){const t=T[i];return `<ul class="pro">${t.pro.map(x=>`<li>${x}</li>`).join("")}</ul><ul class="con">${t.con.map(x=>`<li>${x}</li>`).join("")}</ul>
+<p>${t.spec.join(" · ")}</p><p><b>${t.ship}</b><br><small>${t.note}</small></p>
+<a class="btn" href="${t.url}" target="_blank" rel="noopener">🛒 Ver en ${t.store}</a>`}
+const GUION={
+sam:"Esta es la Samsung. Cuesta casi ochocientos diez mil pesos, y es la más económica de las cuatro. Para jugar es la mejor, y tiene mucho espacio para guardar cosas. Eso sí, la pantalla no es la más nítida, y no trae teclado, ni lápiz, ni funda.",
+red:"Esta es la Redmi. Vale unos novecientos veinte mil pesos. Lo mejor que tiene es la batería, que es la más grande, y la pantalla se ve muy bien. Pero ojo: la vende otra empresa dentro de Falabella, pesa un poquito más y se demora en cargar.",
+len:"Esta es la Lenovo. Cuesta alrededor de novecientos cincuenta mil pesos. Es muy buena para estudiar, porque ya viene con teclado y con lápiz. Lo que no le ayuda tanto son los juegos pesados, y tiene menos espacio.",
+hon:"Y esta es la Honor. Cuesta casi un millón de pesos. Tiene la pantalla más grande, es delgadita y trae teclado. Lo malo es que se lleva casi todo el presupuesto, no se le puede poner más memoria y para jugar es más sencilla."
+};
+const buena=v=>(/natural|neural/i.test(v.name)?8:0)+(/google|premium|enhanced|mejorad/i.test(v.name)?4:0)+(/es[-_]CO/i.test(v.lang)?3:/es[-_](US|MX|419)/i.test(v.lang)?2:0);
+const voces=()=>window.speechSynthesis?speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>buena(b)-buena(a)):[];
+let sonando=-1;voces();
+function listen(i){if(!window.speechSynthesis)return;const parar=sonando===i&&speechSynthesis.speaking;speechSynthesis.cancel();sonando=-1;if(parar)return;sonando=i;
+ const v=voces()[0];GUION[T[i].id].match(/[^.]+\./g).forEach(frase=>{const u=new SpeechSynthesisUtterance(frase.trim());if(v){u.voice=v;u.lang=v.lang}else u.lang="es-CO";speechSynthesis.speak(u)})}
+function go(s){step=s;if(s==='res'||s===0)sync().then(()=>{if(step===s)render()});if(s==='res')shown=false;if(window.speechSynthesis)speechSynthesis.cancel();render();scrollTo(0,0)}
+function render(){
+ const N=T.length;
+ const bar=step>0&&step<=N+2?`<div class="progress"><div style="width:${step/(N+2)*100}%"></div></div>`:"";
+ if(step===0){app.innerHTML=`<h1>🎁 ¿Qué tablet le regalamos?</h1>
+ <p class="sub">Es para un niño que quiere jugar y también estudiar. Presupuesto: hasta $1.000.000. Ayúdenos a escoger: toma unos 5 minutos.</p>
+ <div class="row">${[["1️⃣","Mire las 4 tablets"],["2️⃣","Toque las caritas"],["3️⃣","Su voto queda guardado"]].map(a=>`<div class="q" style="text-align:center;min-width:200px"><b style="font-size:2.4rem">${a[0]}</b><br>${a[1]}</div>`).join("")}</div>
+ <h2>¿Cómo se llama usted?</h2>${votes.length?`<p class="sub">Ya votaron: ${votes.map(v=>esc(v.name)).join(", ")}. Si repite su nombre, su voto anterior se cambia.</p>`:""}<div style="max-width:420px;margin:auto"><input id="nm" maxlength="30" placeholder="Escriba su nombre aquí" value="${esc(me.name)}"></div>
+ <p class="err" id="er"></p><div class="row"><button class="primary" onclick="start()">Empezar ▶</button></div>
+ <div class="row"><button onclick="go('res')">🏆 Revelar votación${votes.length?` (${votes.length} ya votaron)`:""}</button></div>`;return}
+ if(step===1){app.innerHTML=bar+`<h1>Las 4 opciones</h1><p class="sub">Más estrellas amarillas ★ quiere decir mejor. (Las estrellas son una valoración orientativa según sus características.)</p>
+ <div class="grid">${T.map((t,i)=>card(i,`<div class="row"><button onclick="listen(${i})">🔊 Escuchar / parar</button></div><details><summary><b>Ver lo bueno y lo malo</b></summary>${details(i)}</details>`)).join("")}</div>
+ <div class="row"><button onclick="go(0)">◀ Atrás</button><button class="primary" onclick="go(2)">Ahora voy a calificar ▶</button></div>`;return}
+ if(step>=2&&step<N+2){const i=step-2,t=T[i];app.innerHTML=bar+`<h2>Tablet ${i+1} de ${N}</h2>
+ <div class="grid"><article class="card" style="--c:${t.c}">${pic(i)}<h3>${t.n}</h3><div class="price">${money(t.price)}</div><button onclick="listen(${i})">🔊 Escuchar / parar</button>${details(i)}</article>
+ <div>${Q.map((q,k)=>`<div class="q"><b>${q[0]} ${q[1]}</b><small>${q[2]}</small><div class="faces">${[["😕","Poco",1],["🙂","Bien",2],["🤩","Me encanta",3]].map(f=>`<button aria-pressed="${me.r[i][k]===f[2]}" onclick="rate(${i},${k},${f[2]},this)"><b>${f[0]}</b>${f[1]}</button>`).join("")}</div></div>`).join("")}</div></div>
+ <p class="err" id="er"></p><div class="row"><button onclick="go(${step-1})">◀ Atrás</button><button class="primary" onclick="next(${i})">Siguiente ▶</button></div>`;return}
+ if(step===N+2){app.innerHTML=bar+`<h1>💚 ¿Cuál escogería usted?</h1><p class="sub">Toque una sola.</p>
+ <div class="grid">${T.map((t,i)=>`<button class="pick card" style="--c:${t.c}" aria-pressed="${me.fav===i}" onclick="me.fav=${i};render()">${pic(i)}<h3>${t.n}</h3><div class="price">${money(t.price)}</div></button>`).join("")}</div>
+ <p class="err" id="er"></p><div class="row"><button onclick="go(${N+1})">◀ Atrás</button><button class="primary" onclick="finish()">Terminar ✔</button></div>`;return}
+ if(step==="end"){app.innerHTML=`<h1>🎉 ¡Gracias, ${esc(me.name)}!</h1><p class="sub">Su voto quedó guardado. Nadie más ve sus respuestas hasta que se revele la votación.</p>
+ <div class="row"><button class="primary" onclick="me=blank();go(0)">👤 Va a votar otra persona</button></div>
+ <div class="row"><button onclick="go('res')">🏆 Revelar votación</button></div>`;return}
+ results();
+}
+function start(){const v=document.getElementById("nm").value.trim();if(!v){document.getElementById("er").textContent="Escriba su nombre para continuar.";return}me.name=v;go(1)}
+function rate(i,k,v,btn){me.r[i][k]=v;document.getElementById("er").textContent="";[...btn.parentNode.children].forEach(b=>b.setAttribute("aria-pressed",b===btn))}
+function next(i){const m=me.r[i].filter(x=>!x).length;if(m){document.getElementById("er").textContent=`Le falta tocar una carita en ${m} pregunta${m>1?"s":""}.`;return}go(step+1)}
+function finish(){if(me.fav<0){document.getElementById("er").textContent="Toque la tablet que más le gustó.";return}add(me);go("end")}
+async function sync(){try{const r=await fetch("/api/votos",{cache:"no-store"});if(r.ok){votes=await r.json();store.set("tab-votes",votes)}}catch(e){}}
+function add(v){fetch("/api/votos",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(v)}).catch(()=>{});const copyv=JSON.parse(JSON.stringify(v));votes=votes.filter(x=>x.name.toLowerCase()!==v.name.toLowerCase());votes.push(copyv);store.set("tab-votes",votes)}
+function results(){
+ const n=votes.length;
+ if(!n){app.innerHTML=`<h1>🏆 Votación de la familia</h1><p class="sub">Todavía no ha votado nadie en este aparato.</p><div class="row"><button class="primary" onclick="me=blank();go(0)">Empezar a votar</button></div>`;return}
+ if(!shown){app.innerHTML=`<h1>🏆 Votación de la familia</h1><p class="sub">Han votado ${n}: ${votes.map(v=>esc(v.name)).join(", ")}.</p>
+ <div class="row"><button class="primary" style="font-size:1.8rem;padding:24px 40px" onclick="shown=true;results();scrollTo(0,0)">🥁 Revelar votación</button></div>
+ <div class="row"><button onclick="me=blank();go(0)">◀ Volver al inicio</button></div>`;return}
+ const avg=(i,k)=>votes.reduce((a,v)=>a+v.r[i][k],0)/n;
+ const data=T.map((t,i)=>{const rating=Q.reduce((a,q,k)=>a+(avg(i,k)-1)/2,0)/Q.length;const favs=votes.filter(v=>v.fav===i).length;return{i,t,favs,score:Math.round(100*(.7*rating+.3*favs/n))}}).sort((a,b)=>b.score-a.score||b.favs-a.favs);
+ const tie=data[0].score===data[1].score&&data[0].favs===data[1].favs;
+ app.innerHTML=`<h1>🏆 Resultados de la familia</h1><p class="sub">Votaron ${n}: ${votes.map(v=>esc(v.name)).join(", ")}</p>
+ <h2>${tie?"🤝 Hay empate: falta otro voto":"🥇 ¡Ganó la "+data[0].t.n+"!"}</h2>${tie?"":`<div style="max-width:380px;margin:auto">${card(data[0].i,details(data[0].i))}</div>`}
+ <h2>Puntaje (de 0 a 100)</h2>${data.map(d=>`<div class="res" style="--c:${d.t.c}"><span>${d.t.short} · ${d.score}</span><div class="track"><div style="width:${d.score}%"></div></div><b>💚 ${d.favs}</b></div>`).join("")}
+ <p class="sub">El puntaje junta las caritas (70%) y los votos de "la que escogería" (30%). El 💚 es cuántas personas la escogieron.</p>
+ <h2>¿Qué escogió cada uno?</h2><div class="grid">${votes.map(v=>`<div class="q"><b>${esc(v.name)}</b><br>💚 ${T[v.fav].n}</div>`).join("")}</div>
+ <div class="wrap"><table><tr><th>Caritas (1 = poco, 3 = me encanta)</th>${T.map(t=>`<th>${t.short}</th>`).join("")}</tr>${Q.map((q,k)=>`<tr><td>${q[0]} ${q[1]}</td>${T.map((t,i)=>`<td>${avg(i,k).toFixed(1)}</td>`).join("")}</tr>`).join("")}</table></div>
+ <div class="row"><button class="primary" onclick="me=blank();go(0)">👤 Que vote otra persona</button></div>
+ <footer>Precios consultados el 14 de diciembre de 2026 (Redmi: 19 de noviembre). Pueden cambiar; confírmelos en la tienda.</footer>`;
+}
+function wipe(b){if(b.dataset.ok){votes=[];store.set("tab-votes",votes);go(0)}else{b.dataset.ok=1;b.textContent="Toque otra vez para borrar todo"}}
+render();
+</script>
+</body>
+</html>
